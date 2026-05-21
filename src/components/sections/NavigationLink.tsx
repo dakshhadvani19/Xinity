@@ -7,11 +7,12 @@ import { motion } from "framer-motion";
 interface NavigationLinkProps {
   href: string;
   children: React.ReactNode;
+  onClick?: () => void;
 }
 
-export function NavigationLink({ href, children }: NavigationLinkProps) {
+export function NavigationLink({ href, children, onClick }: NavigationLinkProps) {
   return (
-    <Link href={href} className="relative group text-foreground font-sans">
+    <Link href={href} onClick={onClick} className="relative group text-foreground font-sans">
       <motion.span
         className="inline-block transition-colors duration-200 ease-in-out group-hover:text-mozilla-orange group-active:text-mozilla-orange"
       >

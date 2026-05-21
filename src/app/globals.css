@@ -1,26 +1,155 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core Base Colors */
+  --background: hsl(210 17% 98%); /* #f5f6f7 soft off-white canvas */
+  --foreground: hsl(0 0% 0%); /* Pure black text */
+  --card: hsl(0 0% 100%); /* Pure white cards */
+  --card-foreground: hsl(0 0% 0%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(0 0% 0%);
+  
+  /* Buttons - Default to brutalist black and white */
+  --primary: hsl(0 0% 0%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(0 0% 96%);
+  --secondary-foreground: hsl(0 0% 0%);
+  --muted: hsl(0 0% 96%);
+  --muted-foreground: hsl(0 0% 45%);
+  --accent: hsl(0 0% 96%);
+  --accent-foreground: hsl(0 0% 0%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+  
+  /* Borders and UI */
+  --border: hsl(0 0% 0%); /* 100% thick black borders everywhere */
+  --input: hsl(0 0% 89%);
+  --ring: hsl(0 0% 0%);
+  
+  /* Mozilla Detailed Extract Palette - Sourced from multi-page hover analysis */
+  --mozilla-yellow: hsl(54 100% 50%); /* #eed800 */
+  --mozilla-bright-yellow: hsl(54 100% 50%); /* #ffe600 text wraps */
+  --mozilla-orange: hsl(24 88% 51%); /* #f06c13 for active hovers */
+  --mozilla-blue: hsl(201 82% 52%); /* #23a5e9 fields */
+  --mozilla-green: hsl(137 68% 60%); /* #53e17c highlights */
+  --mozilla-deep-blue: hsl(214 100% 44%); /* #0060df link hover states */
+  --mozilla-footer-black: hsl(0 0% 4.3%); /* #0b0b0b charcoal footer */
+
+  /* Asymmetric & Brutalist Radii Extracted */
+  --radius: 0px; 
+  --radius-hero-tl: 100px;
+  --radius-hero-tr: 20px;
+  --radius-arch: 100px; /* Symmetrical arch */
+
+  /* Extracted Typography Scales */
+  --font-sans: var(--font-space-grotesk), "Nunito Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: var(--font-space-grotesk), "Zilla Slab", Georgia, serif;
+}
+
+.dark {
+  --background: hsl(0 0% 4.3%); /* Using their footer black */
+  --foreground: hsl(210 17% 98%); /* Using their off-white */
+  --card: hsl(0 0% 0%);
+  --card-foreground: hsl(210 17% 98%);
+  --popover: hsl(0 0% 0%);
+  --popover-foreground: hsl(210 17% 98%);
+  --primary: hsl(210 17% 98%);
+  --primary-foreground: hsl(0 0% 0%);
+  --secondary: hsl(0 0% 15%);
+  --secondary-foreground: hsl(210 17% 98%);
+  --muted: hsl(0 0% 15%);
+  --muted-foreground: hsl(0 0% 65%);
+  --accent: hsl(0 0% 15%);
+  --accent-foreground: hsl(210 17% 98%);
+  --destructive: hsl(0 62% 30%);
+  --destructive-foreground: hsl(210 17% 98%);
+  --border: hsl(210 17% 98%);
+  --input: hsl(0 0% 15%);
+  --ring: hsl(210 17% 98%);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Mozilla Detailed Custom Colors */
+  --color-mozilla-yellow: var(--mozilla-yellow);
+  --color-mozilla-bright-yellow: var(--mozilla-bright-yellow);
+  --color-mozilla-orange: var(--mozilla-orange);
+  --color-mozilla-blue: var(--mozilla-blue);
+  --color-mozilla-green: var(--mozilla-green);
+  --color-mozilla-deep-blue: var(--mozilla-deep-blue);
+  --color-mozilla-footer-black: var(--mozilla-footer-black);
+
+  /* Overrides for radius */
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-hero-tl: var(--radius-hero-tl);
+  --radius-hero-tr: var(--radius-hero-tr);
+  --radius-arch: var(--radius-arch);
+
+  /* Typography Mapping */
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+
+  /* Z-Index Scale Extracted */
+  --z-index-cookie: 2000;
+  --z-index-header: 1000;
+  --z-index-search: 900;
+  --z-index-painter: 500;
+  
+  /* Box Shadow extracted for brutalist offset */
+  --shadow-brutalist: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+  --shadow-brutalist-hover: 8px 8px 0px 0px rgba(0, 0, 0, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  
+  button, a {
+    @apply cursor-pointer;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans selection:bg-mozilla-yellow selection:text-black;
+  }
+  
+  /* Typography Scale Overrides based on extracted sizing */
+  h1 {
+    @apply font-heading tracking-tight font-bold leading-[0.9] text-[2.5rem] lg:text-[4.0rem];
+  }
+  h2 {
+    @apply font-heading tracking-tight font-bold leading-[1.1] text-[2.0rem] lg:text-[2.5rem];
+  }
+  h3 {
+    @apply font-heading tracking-tight font-bold leading-[1.1] text-[1.5rem] lg:text-[2.0rem];
+  }
+  h4, h5, h6 {
+    @apply font-heading tracking-tight font-bold;
+  }
 }
